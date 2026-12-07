@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptArchitect — Stateful Voice &amp; Text Prompt Engineering Studio</title>
+  <meta name="description" content="Speak or type your project ideas and iterative thoughts to compile research-grade kickoff and continuation prompts grounded in persistent project memory.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Rail: Projects & Persistent Project Memory -->
+    <aside class="memory-rail" aria-label="Projects and Project Memory">
+      <header class="rail-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PA</span>
+          <div>
+            <h1 class="brand-title">PromptArchitect</h1>
+            <p class="brand-subtitle">Stateful Prompt Compiler</p>
+          </div>
+        </div>
+        <button id="new-project-btn" class="btn btn-secondary btn-sm" type="button">+ New Project</button>
+      </header>
+
+      <section class="rail-section" aria-labelledby="projects-heading">
+        <div class="section-row">
+          <h2 id="projects-heading" class="rail-heading">Projects</h2>
+          <span id="project-count-label" class="muted-count">0</span>
+        </div>
+        <div id="project-list" class="project-list" role="list">
+          <p class="empty-hint">No projects yet. Speak or type a project idea to begin.</p>
+        </div>
+      </section>
+
+      <section id="memory-panel" class="rail-section memory-panel hidden" aria-labelledby="memory-heading">
+        <div class="section-row">
+          <h2 id="memory-heading" class="rail-heading">Project Memory</h2>
+          <button id="save-memory-btn" class="btn-link" type="button">Save Changes</button>
+        </div>
+
+        <label class="field-label" for="memory-goal">North-Star Goal</label>
+        <textarea id="memory-goal" class="memory-textarea" rows="3"></textarea>
+
+        <label class="field-label" for="memory-stack">Tech Stack (comma-separated)</label>
+        <input id="memory-stack" class="memory-input" type="text" placeholder="Python, FastAPI, SQLite">
+
+        <label class="field-label" for="memory-decisions">Locked Decisions (one per line)</label>
+        <textarea id="memory-decisions" class="memory-textarea" rows="4" placeholder="Decisions preserved across future prompts..."></textarea>
+
+        <label class="field-label" for="memory-milestones">Completed Milestones (one per line)</label>
+        <textarea id="memory-milestones" class="memory-textarea" rows="3"></textarea>
+
+        <div class="memory-actions">
+          <button id="delete-project-btn" class="btn-link danger-link" type="button">Delete Project</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Workspace: Voice + Text Composer & Compiled Prompt Canvas -->
+    <main class="workspace">
+      <header class="workspace-toolbar">
+        <div class="mode-switch" role="tablist" aria-label="Prompt Compilation Mode">
+          <button id="mode-kickoff-btn" class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="kickoff">
+            1. Start Project
+          </button>
+          <button id="mode-continue-btn" class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="continue">
+            2. Continue Building
+          </button>
+        </div>
+
+        <div class="toolbar-controls">
+          <label class="select-group" for="target-model-select">
+            <span>Target AI</span>
+            <select id="target-model-select">
+              <option value="universal">Universal Markdown</option>
+              <option value="claude">Claude (XML)</option>
+              <option value="gpt">GPT (Contract)</option>
+              <option value="gemini">Gemini (Context-First)</option>
+              <option value="coding_agent">Coding Agent</option>
+            </select>
+          </label>
+
+          <label class="select-group" for="backend-select">
+            <span>Engine</span>
+            <select id="backend-select">
+              <option value="local_heuristic">Local Engine (Zero-Key)</option>
+              <option value="ollama">Ollama (prompt-architect)</option>
+              <option value="openai">OpenAI / Compatible</option>
+              <option value="anthropic">Anthropic Claude</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <!-- Composer Sheet -->
+      <section class="sheet composer-sheet" aria-labelledby="composer-heading">
+        <div class="sheet-header">
+          <div>
+            <h2 id="composer-heading" class="sheet-title">Speak or Type Your Project Idea</h2>
+            <p id="composer-subtitle" class="sheet-subtitle">
+              Talk naturally—even with rough thoughts or mid-sentence changes. PromptArchitect cleans speech artifacts and compiles an optimal kickoff specification.
+            </p>
+          </div>
+          <div id="active-project-indicator" class="project-context-tag hidden"></div>
+        </div>
+
+        <div id="kickoff-name-row" class="name-row">
+          <label class="field-label inline-label" for="project-name-input">Project Name (optional)</label>
+          <input id="project-name-input" class="text-input" type="text" placeholder="Auto-inferred if left blank">
+        </div>
+
+        <div class="composer-box">
+          <textarea
+            id="thought-input"
+            class="thought-textarea"
+            rows="5"
+            placeholder="Example: Um, I want to build a personal finance tracker with FastAPI and SQLite that works completely offline, actually wait, let's also add CSV import and clear budget alerts..."
+            aria-label="Speak or type your thoughts"
+          ></textarea>
+
+          <div id="interim-transcript" class="interim-bar hidden" aria-live="polite"></div>
+
+          <div class="composer-footer">
+            <div class="voice-controls">
+              <button id="voice-btn" class="btn btn-voice" type="button" aria-pressed="false">
+                <span class="mic-dot" aria-hidden="true"></span>
+                <span id="voice-btn-label">Speak</span>
+              </button>
+
+              <label class="btn btn-ghost btn-sm file-upload-btn" for="audio-upload-input">
+                Upload Audio
+                <input id="audio-upload-input" type="file" accept="audio/*" hidden>
+              </label>
+
+              <button id="toggle-extra-context-btn" class="btn btn-ghost btn-sm" type="button">
+                + Code / Extra Context
+              </button>
+            </div>
+
+            <div class="compile-actions">
+              <span class="shortcut-hint">Ctrl+Enter</span>
+              <button id="compile-btn" class="btn btn-primary" type="button">
+                Compile Best Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="extra-context-wrap" class="extra-context-wrap hidden">
+          <label class="field-label" for="extra-context-input">Optional Workspace, Code Snippet, or Current Error Context</label>
+          <textarea id="extra-context-input" class="memory-textarea" rows="3" placeholder="Paste relevant file tree, error trace, or progress notes to ground the prompt..."></textarea>
+        </div>
+
+        <div class="example-bar">
+          <span class="example-label">Try an example:</span>
+          <button class="example-chip" type="button" data-example="kickoff">Spoken App Idea</button>
+          <button class="example-chip" type="button" data-example="ml">Custom AI Model Idea</button>
+          <button class="example-chip" type="button" data-example="continue">Mid-Project Bug &amp; Pivot</button>
+        </div>
+      </section>
+
+      <!-- Compiled Output Sheet -->
+      <section id="output-sheet" class="sheet output-sheet hidden" aria-labelledby="output-heading">
+        <div class="sheet-header output-header">
+          <div>
+            <div class="output-title-row">
+              <h2 id="output-heading" class="sheet-title">Compiled Prompt</h2>
+              <span id="output-turn-badge" class="meta-tag">Kickoff</span>
+              <span id="output-lift-badge" class="lift-tag">+0.0 lift</span>
+            </div>
+            <p id="output-meta-line" class="sheet-subtitle"></p>
+          </div>
+          <div class="output-actions">
+            <button id="copy-prompt-btn" class="btn btn-primary btn-sm" type="button">Copy Prompt</button>
+            <button id="download-prompt-btn" class="btn btn-secondary btn-sm" type="button">Download .md</button>
+          </div>
+        </div>
+
+        <div class="output-tabs" role="tablist">
+          <button class="output-tab active" type="button" data-view="compiled">Compiled Prompt</button>
+          <button class="output-tab" type="button" data-view="signals">Speech Cleanup &amp; Signals</button>
+          <button class="output-tab" type="button" data-view="history">Turn History</button>
+        </div>
+
+        <div id="view-compiled" class="output-view">
+          <div id="techniques-row" class="techniques-row"></div>
+          <pre id="compiled-prompt-output" class="prompt-code"></pre>
+
+          <div id="clarifying-box" class="clarifying-box hidden">
+            <h3>High-Leverage Clarifying Questions</h3>
+            <ul id="clarifying-list"></ul>
+          </div>
+
+          <div class="refine-bar">
+            <input id="refine-input" class="text-input" type="text" placeholder="Steer or refine this prompt (e.g., 'make it tighter for MVP' or 'add strict TypeScript typing')">
+            <button id="refine-btn" class="btn btn-secondary btn-sm" type="button">Refine Prompt</button>
+          </div>
+        </div>
+
+        <div id="view-signals" class="output-view hidden">
+          <div class="signal-grid">
+            <div class="signal-block">
+              <h3>Raw Spoken / Typed Input</h3>
+              <p id="signal-raw" class="signal-text"></p>
+            </div>
+            <div class="signal-block">
+              <h3>Denoised Core Intent</h3>
+              <p id="signal-cleaned" class="signal-text"></p>
+            </div>
+          </div>
+          <div id="signal-metadata" class="signal-meta-list"></div>
+        </div>
+
+        <div id="view-history" class="output-view hidden">
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Inspector: 8-Dimension Prompt Quality Rubric -->
+    <aside class="rubric-rail" aria-label="Prompt Quality Evaluation">
+      <header class="rubric-header">
+        <h2 class="rail-heading">Quality Rubric</h2>
+        <p class="rubric-caption">8-dimension research evaluation</p>
+      </header>
+
+      <div id="rubric-empty" class="rubric-empty">
+        Compile a prompt to inspect its quantitative quality breakdown and score lift over your raw input.
+      </div>
+
+      <div id="rubric-content" class="hidden">
+        <div class="score-summary">
+          <div class="score-main">
+            <span id="score-total" class="score-number">0.0</span>
+            <span class="score-denom">/100</span>
+          </div>
+          <span id="score-grade" class="grade-stamp">S</span>
+        </div>
+
+        <div class="lift-compare">
+          <div>
+            <span class="compare-label">Raw Input</span>
+            <strong id="raw-score-val">0.0</strong>
+          </div>
+          <span class="compare-arrow" aria-hidden="true">&rarr;</span>
+          <div>
+            <span class="compare-label">Compiled</span>
+            <strong id="compiled-score-val">0.0</strong>
+          </div>
+        </div>
+
+        <div id="rubric-dimensions" class="rubric-dimensions"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
