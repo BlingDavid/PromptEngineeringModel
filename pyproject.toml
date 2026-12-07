@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-architect"
+version = "0.1.0"
+description = "PromptArchitect: A stateful, voice-and-text prompt engineering model and studio for project kickoff and iterative continuation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "BlingDavid"}
+]
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.6.0",
+    "click>=8.1.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2.0",
+    "transformers>=4.41.0",
+    "datasets>=2.19.0",
+    "peft>=0.11.0",
+    "trl>=0.8.6",
+    "accelerate>=0.30.0",
+    "bitsandbytes>=0.43.0",
+    "pyyaml>=6.0.1",
+]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+prompt-architect = "prompt_architect.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prompt_architect = ["web/*.html", "web/*.css", "web/*.js"]

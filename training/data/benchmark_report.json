@@ -1,0 +1,178 @@
+{
+  "total_cases": 17,
+  "average_raw_score": 13.09,
+  "average_compiled_score": 100.0,
+  "average_score_lift": 86.91,
+  "cases": [
+    {
+      "scenario": "Local Habit & Study Tracker",
+      "mode": "kickoff",
+      "target_model": "claude",
+      "raw_score": 10.5,
+      "compiled_score": 100.0,
+      "lift": 89.5,
+      "grade": "S",
+      "fillers_cleaned": 1
+    },
+    {
+      "scenario": "Local Habit & Study Tracker (Iter 1)",
+      "mode": "continue",
+      "target_model": "claude",
+      "raw_score": 13.5,
+      "compiled_score": 100.0,
+      "lift": 86.5,
+      "grade": "S",
+      "fillers_cleaned": 1
+    },
+    {
+      "scenario": "Local Habit & Study Tracker (Iter 2)",
+      "mode": "continue",
+      "target_model": "claude",
+      "raw_score": 17.0,
+      "compiled_score": 100.0,
+      "lift": 83.0,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Legal Contract Clause Analyzer",
+      "mode": "kickoff",
+      "target_model": "gpt",
+      "raw_score": 15.5,
+      "compiled_score": 100.0,
+      "lift": 84.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Legal Contract Clause Analyzer (Iter 1)",
+      "mode": "continue",
+      "target_model": "gpt",
+      "raw_score": 6.5,
+      "compiled_score": 100.0,
+      "lift": 93.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Realtime Drone Telemetry CLI",
+      "mode": "kickoff",
+      "target_model": "coding_agent",
+      "raw_score": 6.5,
+      "compiled_score": 100.0,
+      "lift": 93.5,
+      "grade": "S",
+      "fillers_cleaned": 2
+    },
+    {
+      "scenario": "Realtime Drone Telemetry CLI (Iter 1)",
+      "mode": "continue",
+      "target_model": "coding_agent",
+      "raw_score": 19.5,
+      "compiled_score": 100.0,
+      "lift": 80.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Multimodal Field Notes Mobile App",
+      "mode": "kickoff",
+      "target_model": "gemini",
+      "raw_score": 13.5,
+      "compiled_score": 100.0,
+      "lift": 86.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Multimodal Field Notes Mobile App (Iter 1)",
+      "mode": "continue",
+      "target_model": "gemini",
+      "raw_score": 13.5,
+      "compiled_score": 100.0,
+      "lift": 86.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Prompt Engineering Research Model",
+      "mode": "kickoff",
+      "target_model": "universal",
+      "raw_score": 22.0,
+      "compiled_score": 100.0,
+      "lift": 78.0,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Prompt Engineering Research Model (Iter 1)",
+      "mode": "continue",
+      "target_model": "universal",
+      "raw_score": 14.5,
+      "compiled_score": 100.0,
+      "lift": 85.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Automated Support Triage Pipeline",
+      "mode": "kickoff",
+      "target_model": "claude",
+      "raw_score": 12.5,
+      "compiled_score": 100.0,
+      "lift": 87.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Automated Support Triage Pipeline (Iter 1)",
+      "mode": "continue",
+      "target_model": "claude",
+      "raw_score": 8.5,
+      "compiled_score": 100.0,
+      "lift": 91.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "SaaS Pricing Strategy Whitepaper",
+      "mode": "kickoff",
+      "target_model": "gpt",
+      "raw_score": 6.5,
+      "compiled_score": 100.0,
+      "lift": 93.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "SaaS Pricing Strategy Whitepaper (Iter 1)",
+      "mode": "continue",
+      "target_model": "gpt",
+      "raw_score": 12.5,
+      "compiled_score": 100.0,
+      "lift": 87.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Warehouse Revenue ETL Pipeline",
+      "mode": "kickoff",
+      "target_model": "coding_agent",
+      "raw_score": 10.5,
+      "compiled_score": 100.0,
+      "lift": 89.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    },
+    {
+      "scenario": "Warehouse Revenue ETL Pipeline (Iter 1)",
+      "mode": "continue",
+      "target_model": "coding_agent",
+      "raw_score": 19.5,
+      "compiled_score": 100.0,
+      "lift": 80.5,
+      "grade": "S",
+      "fillers_cleaned": 0
+    }
+  ]
+}
